@@ -49,7 +49,7 @@ PORTAIS = [
     {"nome": "Central de Fornecedores PA", "descricao": "Cadastro de fornecedores, dados bancários e ficha de pagamento.",
      "resumo": ["Cadastro e pesquisa de fornecedores", "Dados bancários e contatos",
                 "Tipo e especialidade pelo histórico de compras", "Ficha de pagamento por Pedido"],
-     "url": "https://dados-bancarios-fornecedores.streamlit.app/", "icone": "banco", "cor": "#8B7FD6"},
+     "url": "https://central-fornecedores.streamlit.app/", "icone": "banco", "cor": "#8B7FD6"},
     {"nome": "Regime Tributário", "descricao": "Levantamento do regime tributário dos fornecedores.",
      "resumo": ["Status do levantamento por fornecedor", "Regime informado x sugerido pela consulta",
                 "Alerta de divergências e lembretes", "Lista para download em Excel"],
