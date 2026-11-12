@@ -73,104 +73,82 @@ ARTIFACTS = [
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root {
-  --pa-bg: #10150D; --pa-superficie: #1A2116; --pa-superficie-2: #151B12; --pa-borda: #2C3827;
-  --pa-texto: #EDF3E6; --pa-sub: #9DB091; --pa-acento: #7DB84A; --pa-acento-deep: #619935;
-  --pa-laranja: #F0B445; --pa-sombra: rgba(0, 0, 0, 0.45);
-}
-html, body, .stApp, [class*="st-"], button, input, textarea {font-family: 'Inter', 'Segoe UI', sans-serif;}
 #MainMenu, header[data-testid="stHeader"], footer {visibility: hidden;}
-.stApp {background: var(--pa-bg);}
-.block-container {padding-top: 0.8rem !important; max-width: 1240px;}
-
-/* faixa de topo com o logo */
-.pa-hero {display: flex; align-items: center; flex-wrap: wrap; gap: 22px; padding: 16px 28px; margin-bottom: 14px;
-          border-radius: 18px; border-bottom: 4px solid var(--pa-laranja);
-          background: linear-gradient(120deg, #162610 0%, #2A4A1A 55%, #3F6E26 100%);
-          box-shadow: 0 8px 24px var(--pa-sombra);}
-.pa-hero img {height: 54px; width: auto;}
-.pa-hero > div {min-width: 0;}
-.pa-hero .pa-titulo {color: #FFFFFF; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.3px;}
-.pa-hero .pa-sub {color: #CFE3BE; font-size: 13.5px; font-weight: 500; margin-top: 3px;}
-@media (max-width: 700px) {
-  .pa-hero {padding: 12px 16px; gap: 12px;}
-  .pa-hero img {height: 40px;}
-  .pa-hero .pa-titulo {font-size: 19px;}
-}
-
-/* títulos de seção com barra laranja */
-.hub-secao {color: var(--pa-texto); font-size: 20px; font-weight: 700; letter-spacing: -0.2px;
-            border-left: 5px solid var(--pa-laranja); padding-left: 12px; margin: 30px 0 16px; line-height: 1.2;}
-
-/* cartões dos portais */
+.block-container {padding-top: 2.5rem; max-width: 1240px;}
+.stApp {background: radial-gradient(1200px 500px at 15% -10%, rgba(98,160,58,.18), transparent 60%),
+                     radial-gradient(900px 450px at 100% 0%, rgba(233,168,56,.12), transparent 60%), #0E1512;}
+.hub-topo {display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 6px;}
+.hub-topo img {height: 54px;}
+.hub-topo .divisor {width: 1px; height: 46px; background: rgba(255,255,255,.15);}
+.hub-titulo {font-size: 1.9rem; font-weight: 800; color: #E6EDE8; line-height: 1.1; margin: 0;}
+.hub-sub {color: #93A39A; font-size: .95rem; margin: 4px 0 0;}
+.hub-secao {color: #93A39A; font-size: .75rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+            margin: 38px 0 14px;}
 .hub-grade {display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;}
 @media (max-width: 980px) {.hub-grade {grid-template-columns: repeat(2, 1fr);}}
 @media (max-width: 520px) {.hub-grade {grid-template-columns: 1fr;}}
 a.hub-card {display: flex; flex-direction: column; gap: 14px; padding: 28px 24px 24px; border-radius: 16px;
             min-height: clamp(360px, calc((100vh - 270px) / 2), 460px);
-            background: var(--pa-superficie); border: 1px solid var(--pa-borda);
-            box-shadow: 0 6px 20px var(--pa-sombra);
-            text-decoration: none !important; color: var(--pa-texto) !important; position: relative; overflow: hidden;
+            background: linear-gradient(160deg, #18241E, #121A16); border: 1px solid rgba(255,255,255,.07);
+            text-decoration: none !important; color: #E6EDE8 !important; position: relative; overflow: hidden;
             transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;}
 a.hub-card::before {content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--cor);}
-a.hub-card:hover {transform: translateY(-3px); border-color: var(--pa-laranja);
-                  box-shadow: 0 12px 28px var(--pa-sombra), 0 0 0 1px var(--pa-laranja);}
+a.hub-card:hover {transform: translateY(-4px); border-color: var(--cor);
+                  box-shadow: 0 14px 34px -14px var(--cor);}
 .hub-icone {width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center;
             color: var(--cor); background: color-mix(in srgb, var(--cor) 16%, transparent);}
 .hub-icone svg {width: 30px; height: 30px;}
-.hub-nome {font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--pa-texto);}
-.hub-desc {color: var(--pa-sub); font-size: .88rem; margin: 0; line-height: 1.45;}
-.hub-resumo {list-style: none; margin: 8px 0 0; padding: 16px 0 0; border-top: 1px solid var(--pa-borda);
+.hub-nome {font-size: 1.15rem; font-weight: 700; margin: 0;}
+.hub-desc {color: #93A39A; font-size: .88rem; margin: 0; line-height: 1.45;}
+.hub-resumo {list-style: none; margin: 8px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.07);
              display: flex; flex-direction: column; gap: 12px; flex: 1;}
-.hub-resumo li {display: flex; gap: 10px; align-items: flex-start; color: var(--pa-texto); opacity: .88; font-size: .86rem;
+.hub-resumo li {display: flex; gap: 10px; align-items: flex-start; color: #C3CEC7; font-size: .86rem;
                 line-height: 1.4; margin: 0; padding: 0;}
 .hub-resumo li::before {content: ""; flex: none; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%;
                         background: var(--cor);}
-.hub-abrir {font-size: .85rem; font-weight: 700; color: #FFFFFF; display: flex; align-items: center;
-            justify-content: center; gap: 6px; padding: 11px 0; border-radius: 10px; border: none;
-            background: linear-gradient(135deg, var(--pa-acento), var(--pa-acento-deep));
-            box-shadow: 0 4px 12px rgba(125, 184, 74, .33); transition: transform .15s ease, box-shadow .15s ease;}
-a.hub-card:hover .hub-abrir {transform: translateY(-1px); box-shadow: 0 6px 16px rgba(125, 184, 74, .47);}
+.hub-abrir {font-size: .85rem; font-weight: 700; color: var(--cor); display: flex; align-items: center;
+            justify-content: center; gap: 6px; padding: 11px 0; border-radius: 10px;
+            border: 1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+            background: color-mix(in srgb, var(--cor) 10%, transparent); transition: background .18s ease;}
+a.hub-card:hover .hub-abrir {background: color-mix(in srgb, var(--cor) 22%, transparent);}
 @media (max-width: 980px) {a.hub-card {min-height: 0;}}
 a.hub-card:hover .hub-abrir span {transform: translateX(4px);}
 .hub-abrir span {transition: transform .18s ease;}
-
-/* atalhos menores (relatórios e análises) */
-.hub-subsecao {display: flex; align-items: center; gap: 8px; color: var(--pa-texto); font-size: .85rem; font-weight: 700;
+.hub-subsecao {display: flex; align-items: center; gap: 8px; color: #C3CEC7; font-size: .85rem; font-weight: 700;
                margin: 22px 0 10px;}
 .hub-subsecao::before {content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--cor);}
 .hub-mini-grade {display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;}
 @media (max-width: 980px) {.hub-mini-grade {grid-template-columns: repeat(2, 1fr);}}
 @media (max-width: 520px) {.hub-mini-grade {grid-template-columns: 1fr;}}
 a.hub-mini {display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px;
-            background: var(--pa-superficie); border: 1px solid var(--pa-borda); border-left: 3px solid var(--cor);
-            box-shadow: 0 4px 14px var(--pa-sombra);
-            text-decoration: none !important; color: var(--pa-texto) !important;
-            transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;}
-a.hub-mini:hover {transform: translateY(-2px); border-color: var(--pa-laranja);
-                  box-shadow: 0 8px 20px var(--pa-sombra);}
+            background: #141D18; border: 1px solid rgba(255,255,255,.07); border-left: 3px solid var(--cor);
+            text-decoration: none !important; color: #E6EDE8 !important;
+            transition: transform .15s ease, border-color .15s ease, background .15s ease;}
+a.hub-mini:hover {transform: translateY(-2px); border-color: var(--cor); background: #18241E;}
 .hub-mini-icone {flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
                  color: var(--cor); background: color-mix(in srgb, var(--cor) 14%, transparent);}
 .hub-mini-icone svg {width: 17px; height: 17px;}
 .hub-mini-texto {min-width: 0; flex: 1;}
 .hub-mini-nome {font-size: .88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-.hub-mini-desc {font-size: .76rem; color: var(--pa-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-.hub-mini-seta {flex: none; color: var(--pa-sub); font-size: .9rem; transition: transform .15s ease, color .15s ease;}
-a.hub-mini:hover .hub-mini-seta {color: var(--pa-laranja); transform: translateX(3px);}
+.hub-mini-desc {font-size: .76rem; color: #93A39A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.hub-mini-seta {flex: none; color: #5E6E65; font-size: .9rem; transition: transform .15s ease, color .15s ease;}
+a.hub-mini:hover .hub-mini-seta {color: var(--cor); transform: translateX(3px);}
 @media (max-width: 640px) {
+  .hub-topo .divisor {display: none;}
+  .hub-titulo {font-size: 1.5rem;}
   .signature-fixed {display: none;}
 }
-.signature-fixed { position: fixed; bottom: 12px; left: 20px; color: #9DB091; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; z-index: 999999; pointer-events: none; }
+.signature-fixed { position: fixed; bottom: 12px; left: 20px; color: #7a8a8a; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; z-index: 999999; pointer-events: none; }
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown(f"""
-<div class="pa-hero">
+<div class="hub-topo">
   <img src="data:image/png;base64,{b64('logo_escuro.png')}" alt="Parente Andrade">
+  <div class="divisor"></div>
   <div>
-    <div class="pa-titulo">Hub de Compras</div>
-    <div class="pa-sub">Todos os portais do setor de Suprimentos em um só lugar.</div>
+    <div class="hub-titulo">Hub de Compras</div>
+    <div class="hub-sub">Todos os portais do setor de Suprimentos em um só lugar.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -204,4 +182,4 @@ grupos = "".join(
 st.markdown(f'<div class="hub-secao">Relatórios e análises</div>{grupos}', unsafe_allow_html=True)
 
 st.markdown('<div class="signature-fixed">Created by SS.</div>', unsafe_allow_html=True)
-st.markdown('<style>@media (min-width: 641px) {.assinatura-mobile {display:none;}}</style><p class="assinatura-mobile" style="font-size:11px;font-weight:700;color:#9DB091;margin-top:24px">Created by SS.</p>', unsafe_allow_html=True)
+st.markdown('<style>@media (min-width: 641px) {.assinatura-mobile {display:none;}}</style><p class="assinatura-mobile" style="font-size:11px;font-weight:700;color:#7a8a8a;margin-top:24px">Created by SS.</p>', unsafe_allow_html=True)
