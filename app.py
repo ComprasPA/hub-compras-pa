@@ -96,8 +96,7 @@ st.markdown("""
 .hub-titulo {font-size: 1.9rem; font-weight: 800; color: #E6EDE8; line-height: 1.1; margin: 0;}
 .hub-sub {color: #93A39A; font-size: .95rem; margin: 4px 0 0;}
 .ind-mercado {margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .45rem;
-              padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.03);
-              border: 1px solid rgba(255,255,255,.07); font-size: .8rem; color: #93A39A;}
+              font-size: .8rem; color: #93A39A;}
 .ind-tit {font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6F8077;
           margin-right: .2rem;}
 .ind-item {white-space: nowrap; cursor: help;}
