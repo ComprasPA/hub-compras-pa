@@ -4,6 +4,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import indicadores
+
 ASSETS = Path(__file__).parent / "assets"
 
 st.set_page_config(page_title="Hub de Compras PA", page_icon=str(ASSETS / "icone_pa.png"),
@@ -12,6 +14,11 @@ st.set_page_config(page_title="Hub de Compras PA", page_icon=str(ASSETS / "icone
 
 def b64(nome: str) -> str:
     return base64.b64encode((ASSETS / nome).read_bytes()).decode()
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def indicadores_hoje() -> dict:
+    return indicadores.buscar_indicadores()
 
 
 # Ícones em traço (estilo Lucide), herdam a cor do card via currentColor.
@@ -88,6 +95,14 @@ st.markdown("""
 .hub-topo .divisor {width: 1px; height: 46px; background: rgba(255,255,255,.15);}
 .hub-titulo {font-size: 1.9rem; font-weight: 800; color: #E6EDE8; line-height: 1.1; margin: 0;}
 .hub-sub {color: #93A39A; font-size: .95rem; margin: 4px 0 0;}
+.ind-mercado {margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .45rem;
+              padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.03);
+              border: 1px solid rgba(255,255,255,.07); font-size: .8rem; color: #93A39A;}
+.ind-tit {font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6F8077;
+          margin-right: .2rem;}
+.ind-item {white-space: nowrap; cursor: help;}
+.ind-item b {color: #E6EDE8; font-weight: 600; font-variant-numeric: tabular-nums;}
+.ind-sep {opacity: .35;}
 .hub-secao {color: #93A39A; font-size: .75rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
             margin: 38px 0 14px;}
 .hub-grade {display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;}
@@ -141,6 +156,7 @@ a.hub-mini:hover {transform: translateY(-2px); border-color: var(--cor); backgro
 a.hub-mini:hover .hub-mini-seta {color: var(--cor); transform: translateX(3px);}
 @media (max-width: 640px) {
   .hub-topo .divisor {display: none;}
+  .ind-mercado {margin-left: 0;}
   .hub-titulo {font-size: 1.5rem;}
   .signature-fixed {display: none;}
 }
@@ -156,6 +172,7 @@ st.markdown(f"""
     <div class="hub-titulo">Hub de Compras</div>
     <div class="hub-sub">Todos os portais do setor de Suprimentos em um só lugar.</div>
   </div>
+  {indicadores.html_hoje(indicadores_hoje())}
 </div>
 """, unsafe_allow_html=True)
 
