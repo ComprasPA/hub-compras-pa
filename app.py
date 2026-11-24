@@ -56,6 +56,12 @@ PORTAIS = [
      "url": "https://painel-regime-tributario.streamlit.app/", "icone": "tributo", "cor": "#5B9BD5"},
 ]
 
+# Sistemas da rede interna: só abrem conectado à rede da PA (ou VPN).
+SISTEMAS = [
+    ("Totvs", "Protheus WebApp · rede interna", "http://192.168.88.44:4000/webapp/#"),
+    ("SCM", "SCM Parente Andrade · rede interna", "http://192.168.88.44/scmParentAndrade/"),
+]
+
 # Artifacts publicados no Claude, em atalhos menores abaixo dos portais.
 ARTIFACTS = [
     ("Acompanhamento e indicadores", "#62A03A", [
@@ -167,16 +173,26 @@ st.markdown(f'<div class="hub-secao">Portais</div><div class="hub-grade">{cards}
 ICONE_ARTIFACT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
                   'stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>'
                   '<path d="M9 21V9"/></svg>')
-grupos = "".join(
-    f'<div class="hub-subsecao" style="--cor:{cor}">{grupo}</div><div class="hub-mini-grade">'
-    + "".join(
+ICONE_SISTEMA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                 'stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/>'
+                 '<path d="M12 17v4"/></svg>')
+
+
+def mini_grade(itens, cor: str, icone: str) -> str:
+    return '<div class="hub-mini-grade">' + "".join(
         f'<a class="hub-mini" href="{url}" target="_blank" rel="noopener" title="{nome}" style="--cor:{cor}">'
-        f'<div class="hub-mini-icone">{ICONE_ARTIFACT}</div>'
+        f'<div class="hub-mini-icone">{icone}</div>'
         f'<div class="hub-mini-texto"><div class="hub-mini-nome">{nome}</div><div class="hub-mini-desc">{desc}</div></div>'
         f'<div class="hub-mini-seta">&rarr;</div></a>'
         for nome, desc, url in itens
-    )
-    + "</div>"
+    ) + "</div>"
+
+
+st.markdown(f'<div class="hub-secao">Sistemas corporativos</div>{mini_grade(SISTEMAS, "#4FB3A5", ICONE_SISTEMA)}',
+            unsafe_allow_html=True)
+
+grupos = "".join(
+    f'<div class="hub-subsecao" style="--cor:{cor}">{grupo}</div>{mini_grade(itens, cor, ICONE_ARTIFACT)}'
     for grupo, cor, itens in ARTIFACTS
 )
 st.markdown(f'<div class="hub-secao">Relatórios e análises</div>{grupos}', unsafe_allow_html=True)
