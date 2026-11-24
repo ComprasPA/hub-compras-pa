@@ -95,6 +95,7 @@ st.markdown("""
 .hub-topo .divisor {width: 1px; height: 46px; background: rgba(255,255,255,.15);}
 .hub-titulo {font-size: 1.9rem; font-weight: 800; color: #E6EDE8; line-height: 1.1; margin: 0;}
 .hub-sub {color: #93A39A; font-size: .95rem; margin: 4px 0 0;}
+.hub-texto, .ind-mercado {align-self: last baseline;}
 .ind-mercado {margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .45rem;
               font-size: .8rem; color: #93A39A;}
 .ind-tit {font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6F8077;
@@ -167,7 +168,7 @@ st.markdown(f"""
 <div class="hub-topo">
   <img src="data:image/png;base64,{b64('logo_escuro.png')}" alt="Parente Andrade">
   <div class="divisor"></div>
-  <div>
+  <div class="hub-texto">
     <div class="hub-titulo">Hub de Compras</div>
     <div class="hub-sub">Todos os portais do setor de Suprimentos em um só lugar.</div>
   </div>
