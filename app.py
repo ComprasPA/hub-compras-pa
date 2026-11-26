@@ -67,6 +67,8 @@ PORTAIS = [
 SISTEMAS = [
     ("Totvs", "Protheus WebApp · rede interna", "http://192.168.88.44:4000/webapp/#"),
     ("SCM", "SCM Parente Andrade · rede interna", "http://192.168.88.44/scmParentAndrade/"),
+    ("Brindes de Fim de Ano", "Acompanhamento dos brindes dos fornecedores",
+     "https://brindes-fornecedores-pa.streamlit.app/"),
 ]
 
 # Artifacts publicados no Claude, em atalhos menores abaixo dos portais.
