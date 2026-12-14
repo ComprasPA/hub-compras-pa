@@ -45,7 +45,7 @@ PORTAIS = [
      "resumo": ["Carteira de solicitações por comprador", "Pendências separadas por status",
                 "Prioridades e prazos do dia a dia", "Relatório da carteira em Excel"],
      "url": "https://painel-comprador-pa.streamlit.app/", "icone": "comprador", "cor": "#E9A838"},
-    {"nome": "Panorama", "descricao": "Visão executiva das pendências de Compras.",
+    {"nome": "Indicadores de Compras", "descricao": "Visão executiva das pendências de Compras.",
      "resumo": ["Indicadores gerenciais de Suprimentos", "Volume de solicitações em aberto",
                 "Evolução das pendências no tempo", "Leitura rápida para a gestão"],
      "url": "https://pendencias-compras.streamlit.app/", "icone": "panorama", "cor": "#4FB3A5"},
