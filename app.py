@@ -71,8 +71,6 @@ SISTEMAS = [
 
 # Atalhos de campanhas/ações com prazo; sair daqui quando acabarem.
 TEMPORARIOS = [
-    ("Brindes de Fim de Ano", "Acompanhamento dos brindes dos fornecedores",
-     "https://brindes-fornecedores-pa.streamlit.app/"),
     ("Portal de Cotação", "Cotação para contrato jan–jun/2027: respostas e equalização",
      "https://cotacao-pa.streamlit.app/", "cotacao"),
 ]
