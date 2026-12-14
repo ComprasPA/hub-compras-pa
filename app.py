@@ -73,6 +73,8 @@ SISTEMAS = [
 TEMPORARIOS = [
     ("Brindes de Fim de Ano", "Acompanhamento dos brindes dos fornecedores",
      "https://brindes-fornecedores-pa.streamlit.app/"),
+    ("Portal de Cotação", "Cotação para contrato jan–jun/2027: respostas e equalização",
+     "https://cotacao-pa.streamlit.app/", "cotacao"),
 ]
 
 # Artifacts publicados no Claude, em atalhos menores abaixo dos portais.
@@ -201,13 +203,22 @@ ICONE_SISTEMA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
                  '<path d="M12 17v4"/></svg>')
 
 
+# ícone próprio para um atalho: 4º campo da tupla (senão vale o ícone da seção)
+ICONES_MINI = {
+    "cotacao": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                'stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/>'
+                '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>'
+                '<path d="M9 12h6"/><path d="M9 16h4"/></svg>'),
+}
+
+
 def mini_grade(itens, cor: str, icone: str) -> str:
     return '<div class="hub-mini-grade">' + "".join(
         f'<a class="hub-mini" href="{url}" target="_blank" rel="noopener" title="{nome}" style="--cor:{cor}">'
         f'<div class="hub-mini-icone">{icone}</div>'
         f'<div class="hub-mini-texto"><div class="hub-mini-nome">{nome}</div><div class="hub-mini-desc">{desc}</div></div>'
         f'<div class="hub-mini-seta">&rarr;</div></a>'
-        for nome, desc, url in itens
+        for nome, desc, url, icone in ((*x[:3], ICONES_MINI.get(x[3], icone) if len(x) > 3 else icone) for x in itens)
     ) + "</div>"
 
 
